@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi San Valentín ❤️</title>
+    <style>
+        :root {
+            --rosa-pastel: #ffc0cb;
+            --rosa-fuerte: #ff69b4;
+            --rojo-amor: #ff4d6d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Pantalla de Regalo */
+        #pantalla-regalo {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #regalo-img {
+            font-size: 100px;
+            display: block;
+        }
+
+        .instruccion {
+            color: var(--rojo-amor);
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* Pantalla de Pregunta */
+        #pantalla-pregunta {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        h1 { color: var(--rojo-amor); font-size: 2rem; padding: 20px; }
+
+        .botones {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-height: 200px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #btn-si { background-color: #43aa8b; color: white; z-index: 10; }
+        #btn-no { background-color: var(--rojo-amor); color: white; position: relative; }
+
+        /* Corazones cayendo */
+        .corazon {
+            position: absolute;
+            top: -50px;
+            z-index: -1;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Pantalla Final */
+        #pantalla-final {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+
+        .celebracion { font-size: 3rem; color: var(--rosa-fuerte); margin: 0; }
+        .mensaje-final { font-size: 1.5rem; color: var(--rojo-amor); }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-regalo" onclick="tocarRegalo()">
+        <div id="regalo-img">🎁</div>
+        <p class="instruccion">¡Toca el regalo para abrirlo!</p>
+        <p id="contador" style="color: #ffb3c1;">Taps restantes: 10</p>
+    </div>
+
+    <div id="pantalla-pregunta">
+        <h1 id="pregunta-texto">¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="botones">
+            <button id="btn-si" onclick="aceptar()">SÍ</button>
+            <button id="btn-no" onmouseover="moverNo()" onclick="clickNo()">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla-final">
+        <h1 class="celebracion">¡¡YEEEI!! 🎉</h1>
+        <p class="mensaje-final">Sabía que ibas a decir que sí... <br> ¡Te amo muchísimo! ❤️</p>
+        <div style="font-size: 80px;">🌸🌷✨</div>
+    </div>
+
+    <script>
+        let taps = 0;
+        const totalTaps = 10;
+        let escalaRegalo = 1;
+        let escalaSi = 1;
+        let noClicks = 0;
+
+        const frasesNo = [
+            "¿Segura? 🥺",
+            "¿De verdad estás segura? 💔",
+            "¿En serio? Piénsalo bien...",
+            "¡No acepto un no! 😂",
+            "Ya casi no queda espacio para el No...",
+            "Ándale, di que sí 🌹"
+        ];
+
+        // Función para vibrar el móvil
+        function vibrar(ms = 50) {
+            if (navigator.vibrate) {
+                navigator.vibrate(ms);
+            }
+        }
+
+        // Lógica del Regalo
+        function tocarRegalo() {
+            taps++;
+            vibrar();
+            escalaRegalo += 0.15;
+            document.getElementById('regalo-img').style.transform = `scale(${escalaRegalo})`;
+            document.getElementById('contador').innerText = `Taps restantes: ${totalTaps - taps}`;
+
+            if (taps >= totalTaps) {
+                document.getElementById('pantalla-regalo').style.display = 'none';
+                document.getElementById('pantalla-pregunta').style.display = 'flex';
+                lanzarCorazones();
+            }
+        }
+
+        // Lógica del botón NO
+        function moverNo() {
+            const btnNo = document.getElementById('btn-no');
+            // Mover a posición aleatoria
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function clickNo() {
+            vibrar(200);
+            noClicks++;
+            
+            // Cambiar texto de la pregunta
+            const pregunta = document.getElementById('pregunta-texto');
+            pregunta.innerText = frasesNo[noClicks % frasesNo.length];
+
+            // Agrandar botón SÍ
+            escalaSi += 0.4;
+            const btnSi = document.getElementById('btn-si');
+            btnSi.style.transform = `scale(${escalaSi})`;
+
+            // Mover botón No
+            moverNo();
+
+            // Si ha hecho muchos clicks, el botón SI tapa casi todo
+            if(noClicks > 7) {
+                btnSi.style.width = "100vw";
+                btnSi.style.height = "100vh";
+                btnSi.style.position = "fixed";
+                btnSi.style.top = "0";
+                btnSi.style.left = "0";
+                btnSi.style.fontSize = "5rem";
+            }
+        }
+
+        // Lógica de Corazones y Flores
+        function lanzarCorazones() {
+            setInterval(() => {
+                const elementos = ['❤️', '💖', '🌸', '💗', '🌹', '✨'];
+                const e = document.createElement('div');
+                e.classList.add('corazon');
+                e.innerText = elementos[Math.floor(Math.random() * elementos.length)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                e.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(e);
+
+                setTimeout(() => e.remove(), 5000);
+            }, 300);
+        }
+
+        // Paso Final
+        function aceptar() {
+            vibrar([50, 50, 50]);
+            document.getElementById('pantalla-pregunta').style.display = 'none';
+            document.getElementById('pantalla-final').style.display = 'flex';
+            
+            // Cambiar fondo a algo más festivo
+            document.body.style.backgroundColor = "#ffc0cb";
+        }
+    </script>
+</body>
+</html>
