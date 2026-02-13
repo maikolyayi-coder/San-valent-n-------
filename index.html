@@ -114,14 +114,14 @@
     <div id="pantalla-pregunta">
         <h1 id="pregunta-texto">¿Quieres ser mi San Valentín? ❤️</h1>
         <div class="botones">
-            <button id="btn-si" onclick="aceptar()">SÍ</button>
-            <button id="btn-no" onmouseover="moverNo()" onclick="clickNo()">No</button>
+            <button id="btn-si" onclick="aceptar()">SÍ 😚</button>
+            <button id="btn-no" onmouseover="moverNo()" onclick="clickNo()">No 🙄</button>
         </div>
     </div>
 
     <div id="pantalla-final">
         <h1 class="celebracion">¡¡YEEEI!! 🎉</h1>
-        <p class="mensaje-final">Sabía que ibas a decir que sí... <br> ¡Te amo muchísimo! ❤️</p>
+        <p class="mensaje-final">Sabía que ibas a decir que sí... <br> ¡Te amo al 10 mil millones por cieto! ❤️</p>
         <div style="font-size: 80px;">🌸🌷✨</div>
     </div>
 
@@ -135,10 +135,10 @@
         const frasesNo = [
             "¿Segura? 🥺",
             "¿De verdad estás segura? 💔",
-            "¿En serio? Piénsalo bien...",
-            "¡No acepto un no! 😂",
-            "Ya casi no queda espacio para el No...",
-            "Ándale, di que sí 🌹"
+            "¿Segura segurísima? 😧",
+            "No acepto un no! 😠",
+            "¿En serio? 😔",
+            "Sol ¿Querés ser mi San Valentín? 🌹"
         ];
 
         // Función para vibrar el móvil
@@ -205,7 +205,7 @@
         // Lógica de Corazones y Flores
         function lanzarCorazones() {
             setInterval(() => {
-                const elementos = ['❤️', '💖', '🌸', '💗', '🌹', '✨'];
+                const elementos = ['❤️', '💖', '🌸', '💗', '🌹', '✨','💞','💓','💕','💝','💗'];
                 const e = document.createElement('div');
                 e.classList.add('corazon');
                 e.innerText = elementos[Math.floor(Math.random() * elementos.length)];
